@@ -149,7 +149,9 @@ class SheetEntry<R> {
   SheetEntry(this.child, {this.pageKey});
   final Widget child;
   final Key? pageKey;
-  void Function(bool, dynamic)? backHandler;
+  final Map<Object, void Function(bool, dynamic)> backHandlers = {};
+  void Function(bool, dynamic)? get backHandler =>
+      backHandlers.isEmpty ? null : backHandlers.values.last;
   final Set<Object> dismissalLocks = {};
   final LocalKey key = UniqueKey();
   final Completer<R?> result = Completer<R?>();

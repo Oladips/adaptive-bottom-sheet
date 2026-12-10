@@ -40,4 +40,36 @@ void main() {
     expect(result, 'selected');
     expect(find.text('Complete'), findsNothing);
   });
+  testWidgets('nested back policies preserve the outer page handler', (
+    tester,
+  ) async {
+    var backCount = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => BaseBottomSheetService.show<void>(
+                context: context,
+                builder: (_) => BaseBottomSheetBackHandler(
+                  canPop: false,
+                  onPopInvokedWithResult: (_, _) => backCount++,
+                  child: const BaseBottomSheetBackHandler(
+                    child: BaseBottomSheetPage(child: Text('Nested handlers')),
+                  ),
+                ),
+              ),
+              child: const Text('Open nested'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Open nested'));
+    await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(backCount, 1);
+    expect(find.text('Nested handlers'), findsOneWidget);
+  });
 }
