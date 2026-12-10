@@ -1,6 +1,6 @@
 import 'package:adaptive_bottom_sheet/adaptive_bottom_sheet.dart';
 import 'package:adaptive_bottom_sheet/src/sheet_animated_size.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stupid_simple_sheet/stupid_simple_sheet.dart';

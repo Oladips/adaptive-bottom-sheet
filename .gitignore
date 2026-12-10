@@ -1,2 +1,7 @@
 /build/
 /pubspec.lock
+
+.dart_tool/
+.fvm/
+build/
+pubspec.lock

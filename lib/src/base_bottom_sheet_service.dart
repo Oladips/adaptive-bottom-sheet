@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:stupid_simple_sheet/stupid_simple_sheet.dart';
 
@@ -25,6 +25,39 @@ abstract final class BaseBottomSheetService {
   /// and [enableDrag] independently control outside taps and drag dismissal.
   /// [showDragHandle] controls page handle visibility, not drag availability.
   static Future<T?> show<T>({
+    required BuildContext context,
+    required WidgetBuilder builder,
+    bool dismissible = true,
+    bool enableDrag = true,
+    bool dismissOnBarrierTap = true,
+    bool showDragHandle = true,
+    bool useSafeArea = true,
+    bool useRootNavigator = false,
+    double maxExtent = BaseBottomSheetStyle.maxExtent,
+    RouteSettings? settings,
+    Key? pageKey,
+  }) {
+    final navigator = Navigator.of(context, rootNavigator: useRootNavigator);
+    return navigator.push<T>(
+      createRoute<T>(
+        context: context,
+        builder: builder,
+        dismissible: dismissible,
+        enableDrag: enableDrag,
+        dismissOnBarrierTap: dismissOnBarrierTap,
+        showDragHandle: showDragHandle,
+        useSafeArea: useSafeArea,
+        useRootNavigator: useRootNavigator,
+        maxExtent: maxExtent,
+        settings: settings,
+        pageKey: pageKey,
+      ),
+    );
+  }
+
+  /// Creates the same adaptive route for applications that own Navigator.push.
+  /// Push on the navigator selected by [useRootNavigator].
+  static PopupRoute<T> createRoute<T>({
     required BuildContext context,
     required WidgetBuilder builder,
     bool dismissible = true,
@@ -103,7 +136,7 @@ abstract final class BaseBottomSheetService {
         navigator.removeRoute<T>(route, result);
       }
     };
-    return navigator.push<T>(route);
+    return route;
   }
 }
 
@@ -255,11 +288,7 @@ mixin _SheetRoutePolicy<T> on PopupRoute<T> {
     children: [
       // Keep the package's animated barrier/blur and stacked-glass behavior.
       // One accessible interactive barrier below owns dismissal of the flow.
-      ExcludeSemantics(
-        child: IgnorePointer(
-          child: super.buildModalBarrier(),
-        ),
-      ),
+      ExcludeSemantics(child: IgnorePointer(child: super.buildModalBarrier())),
       Positioned.fill(
         child: ListenableBuilder(
           listenable: sheet,

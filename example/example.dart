@@ -1,5 +1,5 @@
 import 'package:adaptive_bottom_sheet/adaptive_bottom_sheet.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const MaterialApp(home: _ExampleHome()));
 

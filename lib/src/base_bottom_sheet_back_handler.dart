@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'base_bottom_sheet_controller.dart';
 
@@ -80,11 +80,13 @@ class _BaseBottomSheetBackHandlerState<T>
     _registeredEntry = scope.entry;
     _registeredCanPop = widget.canPop;
     _registeredHasCallback = hasCallback;
-    scope.entry.backHandler = widget.canPop
-        ? null
-        : widget.onPopInvokedWithResult == null
-        ? (_, _) {}
-        : _handle;
+    if (widget.canPop) {
+      scope.entry.backHandlers.remove(this);
+    } else {
+      scope.entry.backHandlers[this] = widget.onPopInvokedWithResult == null
+          ? (_, _) {}
+          : _handle;
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) scope.controller.refreshBackPolicy();
     });
@@ -92,7 +94,13 @@ class _BaseBottomSheetBackHandlerState<T>
 
   @override
   void dispose() {
-    _scope?.entry.backHandler = null;
+    final scope = _scope;
+    scope?.entry.backHandlers.remove(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (scope != null && !scope.controller.isClosed) {
+        scope.controller.refreshBackPolicy();
+      }
+    });
     super.dispose();
   }
 
