@@ -2,7 +2,7 @@
 
 Adaptive bottom sheets for Flutter Material apps. The package provides a glass presentation on iOS and a standard sheet on Android and other Flutter targets. A sheet can contain multiple pages, preserve their state during navigation, and return typed results from individual pages and the sheet itself.
 
-The package declares Flutter 3.47.8 and Dart 3.13.7 as its minimum versions. It uses `stupid_simple_sheet` for route presentation and `screen_corner_radius` for device radii. A built-in radius is used when the native plugin is unavailable.
+The package declares Flutter 3.50.0 and Dart 3.14.0 as its minimum versions. It uses `stupid_simple_sheet` for route presentation and `screen_corner_radius` for device radii. A built-in radius is used when the native plugin is unavailable.
 
 ## Install locally
 
@@ -22,7 +22,7 @@ Call `show` from a context under a Material app with a navigator. Set `useRootNa
 
 ```dart
 import 'package:adaptive_bottom_sheet/adaptive_bottom_sheet.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Future<String?> pickFrequency(BuildContext context) {
   return BaseBottomSheetService.show<String>(
@@ -44,6 +44,8 @@ Future<String?> pickFrequency(BuildContext context) {
 Use `sheet.push<R>(page)` and `sheet.pop<R>(result)` for a step that returns a value to the previous page. Use `sheet.close(result)` to complete the entire flow. For keyed navigation, pass `pageKey` to `show` for the root and a widget key for each pushed page. `removePage(key)` leaves the stack as it is when the key is absent.
 
 `BaseBottomSheetPage` scrolls ordinary content when it exceeds the available height. Set `scrollable: true` for a child that provides its own scroll view. Use `expand: true` for a full-height layout such as a lazy list.
+
+For applications that call `Navigator.push` directly, `BaseBottomSheetService.createRoute<T>` accepts the same presentation options and returns the adaptive route. Push it on the navigator selected by `useRootNavigator`.
 
 ## Match your design system
 
